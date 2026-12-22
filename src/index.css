@@ -1,0 +1,447 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   MochiPop · INS Cream-Jelly design system
+   ========================================================================== */
+
+@theme static {
+  --font-sans: 'Fredoka', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  --color-cream-50: #fffaf5;
+  --color-cream-100: #fdf3ea;
+  --color-cream-200: #f8e6d8;
+  --color-cream-300: #efd3c1;
+  --color-cocoa-400: #a88a80;
+  --color-cocoa-500: #8a6c62;
+  --color-cocoa-700: #5c463f;
+  --color-cocoa-900: #4a3731;
+  --color-berry-100: #ffe6ec;
+  --color-berry-200: #ffcfda;
+  --color-berry-300: #ffa9bd;
+  --color-berry-400: #ff8fab;
+  --color-berry-500: #ff7096;
+  --color-berry-600: #e8527c;
+  --color-peach-200: #ffe0cc;
+  --color-peach-300: #ffc4a3;
+  --color-peach-400: #ffab85;
+  --color-taro-200: #e9dcff;
+  --color-taro-300: #d3bcff;
+  --color-taro-400: #b89cff;
+
+  --shadow-pillow: 0 10px 30px -12px rgba(214, 138, 128, 0.45), 0 2px 6px rgba(214, 138, 128, 0.14);
+  --shadow-pillow-lg: 0 24px 60px -20px rgba(203, 122, 116, 0.5), 0 4px 14px rgba(214, 138, 128, 0.16);
+
+  --animate-toast-float: toast-float 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* No forwards fill: a held transform would block the jelly-btn press squish. */
+  --animate-pop-in: pop-in 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  --animate-jelly-bounce: jelly-bounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-glow-pulse: glow-pulse 1.8s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-polaroid-in: polaroid-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Small phones (under 700px tall): the tightest sizing, to keep the stage open. */
+@custom-variant tiny {
+  @media (max-width: 767px) and (max-height: 699px) {
+    @slot;
+  }
+}
+
+/* Tablet / desktop layout. Phones in either orientation and short windows stay compact. */
+@custom-variant roomy {
+  @media (min-width: 768px) and (min-height: 600px) {
+    @slot;
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: #fdf6ef;
+    color: var(--color-cocoa-900);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-berry-400);
+    outline-offset: 2px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Frosted milk-glass surfaces
+   -------------------------------------------------------------------------- */
+
+@utility cream-glass {
+  background: linear-gradient(155deg, rgba(255, 253, 250, 0.82), rgba(255, 244, 236, 0.66));
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  backdrop-filter: blur(18px) saturate(1.35);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 214, 200, 0.35),
+    var(--shadow-pillow);
+}
+
+/* Denser glass for panels that carry a lot of text (drawer, popovers). */
+@utility cream-glass-strong {
+  background: linear-gradient(165deg, rgba(255, 253, 250, 0.93), rgba(255, 245, 238, 0.86));
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 214, 200, 0.4),
+    var(--shadow-pillow-lg);
+}
+
+/* --------------------------------------------------------------------------
+   Jelly buttons
+   -------------------------------------------------------------------------- */
+
+@utility jelly-btn {
+  transition:
+    transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    filter 0.2s ease;
+  touch-action: manipulation;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px) scale(1.03);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.95);
+    transition-duration: 0.07s;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+/* Strawberry-cream filled pill with a glossy top highlight. */
+@utility jelly-berry {
+  color: #fff;
+  background: linear-gradient(160deg, #ffa3ba 0%, #ff7f9f 55%, #ff9a85 100%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -3px 6px rgba(226, 70, 110, 0.28),
+    0 8px 18px -8px rgba(255, 112, 150, 0.85);
+  text-shadow: 0 1px 1px rgba(196, 60, 96, 0.35);
+}
+
+/* Soft selected state for pills that sit inside a glass panel. */
+@utility jelly-active {
+  background: linear-gradient(160deg, #fff 0%, #ffe9ee 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -2px 5px rgba(255, 143, 171, 0.22),
+    0 0 0 1.5px rgba(255, 143, 171, 0.75),
+    0 8px 16px -10px rgba(255, 112, 150, 0.8);
+}
+
+@utility jelly-glow {
+  animation: var(--animate-glow-pulse);
+}
+
+/* --------------------------------------------------------------------------
+   Range slider. Set --fill (0%..100%) inline for the filled part of the track.
+   -------------------------------------------------------------------------- */
+
+@utility jelly-range {
+  --fill: 50%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+
+  &::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      #ffb3c6 0%,
+      #ff8fab var(--fill),
+      rgba(239, 211, 193, 0.6) var(--fill),
+      rgba(239, 211, 193, 0.6) 100%
+    );
+    box-shadow: inset 0 1px 2px rgba(168, 108, 96, 0.22);
+  }
+
+  &::-moz-range-track {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(239, 211, 193, 0.6);
+    box-shadow: inset 0 1px 2px rgba(168, 108, 96, 0.22);
+  }
+
+  &::-moz-range-progress {
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ffb3c6, #ff8fab);
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: -6px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background:
+      radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 16%, rgba(255, 255, 255, 0) 38%),
+      linear-gradient(160deg, #ffa9bd, #ff6f93);
+    box-shadow: 0 3px 8px rgba(255, 112, 150, 0.55);
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  &::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background:
+      radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 16%, rgba(255, 255, 255, 0) 38%),
+      linear-gradient(160deg, #ffa9bd, #ff6f93);
+    box-shadow: 0 3px 8px rgba(255, 112, 150, 0.55);
+  }
+
+  &:hover::-webkit-slider-thumb {
+    transform: scale(1.12);
+  }
+
+  &:active::-webkit-slider-thumb {
+    transform: scale(0.92);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::-webkit-slider-thumb {
+    box-shadow:
+      0 0 0 4px rgba(255, 143, 171, 0.35),
+      0 3px 8px rgba(255, 112, 150, 0.55);
+  }
+
+  &:focus-visible::-moz-range-thumb {
+    box-shadow:
+      0 0 0 4px rgba(255, 143, 171, 0.35),
+      0 3px 8px rgba(255, 112, 150, 0.55);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Scrollbars
+   -------------------------------------------------------------------------- */
+
+@utility soft-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 169, 189, 0.7) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(255, 169, 189, 0.6);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 143, 171, 0.9);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Stress-O-Meter
+   -------------------------------------------------------------------------- */
+
+@utility meter-track {
+  background: rgba(239, 211, 193, 0.55);
+  box-shadow: inset 0 1px 2px rgba(168, 108, 96, 0.25);
+}
+
+@utility meter-fill {
+  background: linear-gradient(90deg, #ffb3c6 0%, #ff8fab 45%, #ffb08a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility meter-fever {
+  background: linear-gradient(90deg, #ff8fab, #ffb08a, #ffd98a, #ff8fab);
+  background-size: 200% 100%;
+  animation: meter-shimmer 1.6s linear infinite;
+}
+
+/* Goes on the track, because the fill is clipped by the track's rounded overflow. */
+@utility meter-glow {
+  animation: meter-glow 1.4s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Keyframes
+   -------------------------------------------------------------------------- */
+
+@keyframes toast-float {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.86);
+  }
+  14% {
+    opacity: 1;
+    transform: translateY(0) scale(1.04);
+  }
+  22% {
+    transform: translateY(-2px) scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.96);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes jelly-bounce {
+  0% {
+    transform: scale(1, 1);
+  }
+  30% {
+    transform: scale(1.16, 0.84);
+  }
+  55% {
+    transform: scale(0.92, 1.1);
+  }
+  78% {
+    transform: scale(1.04, 0.97);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+      0 0 0 0 rgba(255, 143, 171, 0.55),
+      0 8px 18px -8px rgba(255, 112, 150, 0.85);
+  }
+  50% {
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+      0 0 0 7px rgba(255, 143, 171, 0),
+      0 8px 24px -6px rgba(255, 112, 150, 1);
+  }
+}
+
+@keyframes meter-glow {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 1px 2px rgba(168, 108, 96, 0.25),
+      0 0 0 0 rgba(255, 143, 171, 0.5);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 2px rgba(168, 108, 96, 0.25),
+      0 0 10px 2px rgba(255, 143, 171, 0.75);
+  }
+}
+
+@keyframes meter-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes polaroid-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) rotate(-7deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-1.5deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .jelly-glow,
+  .meter-glow,
+  .meter-fever {
+    animation: none !important;
+  }
+}

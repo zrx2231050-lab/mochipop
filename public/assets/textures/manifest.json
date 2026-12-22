@@ -1,0 +1,86 @@
+{
+  "generator": "Original layered artwork rendered with Python, Pillow, NumPy and OpenCV",
+  "assets": [
+    {
+      "id": "pouchStickerLucky",
+      "path": "/assets/textures/pouch-sticker-lucky.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "generationMethod": "Supersampled scalloped Bezier label, hand-drawn bubble lettering, layered ribbon gradients and Microsoft YaHei Bold."
+    },
+    {
+      "id": "pouchStickerPaw",
+      "path": "/assets/textures/pouch-sticker-paw.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "generationMethod": "Supersampled lace and strawberry illustration, shaded jelly paw, hand-drawn English lettering and Microsoft YaHei Bold."
+    },
+    {
+      "id": "decalCapybaraFace",
+      "path": "/assets/textures/decal-capybara-face.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "generationMethod": "Supersampled Bezier linework, Gaussian peach blush and softly feathered cream muzzle."
+    },
+    {
+      "id": "decalMochiFace",
+      "path": "/assets/textures/decal-mochi-face.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "generationMethod": "Supersampled cocoa iris gradients, layered catchlights and Gaussian strawberry blush."
+    },
+    {
+      "id": "decalToastCrust",
+      "path": "/assets/textures/decal-toast-crust.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "alpha": false,
+      "generationMethod": "Procedural rounded crust distance field, multiscale baking noise and individually shaded crumb pores."
+    },
+    {
+      "id": "decalPawBlush",
+      "path": "/assets/textures/decal-paw-blush.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "generationMethod": "Radial strawberry-peach alpha falloff, blurred pearl highlights and four-point sparkles."
+    },
+    {
+      "id": "tableMatPattern",
+      "path": "/assets/textures/table-mat-pattern.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "alpha": false,
+      "generationMethod": "Periodic gingham with alternating warp and weft, wrapped spline noise and yarn shading.",
+      "tileable": true
+    },
+    {
+      "id": "uiBadgeLogo",
+      "path": "/assets/textures/ui-badge-logo.png",
+      "resolution": [
+        512,
+        512
+      ],
+      "alpha": true,
+      "generationMethod": "Custom paw and mochi contours, distance-field jelly shading, rim lighting and painted specular highlights."
+    }
+  ]
+}
