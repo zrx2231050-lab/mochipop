@@ -99,15 +99,17 @@ export interface MaterialPresetMeta {
   glitterDensity: number;
 }
 
+const ASSET_BASE = import.meta.env.BASE_URL ?? './';
+
 export const TEXTURE_ASSETS = {
-  pouchStickerLucky: '/assets/textures/pouch-sticker-lucky.png',
-  pouchStickerPaw: '/assets/textures/pouch-sticker-paw.png',
-  decalCapybaraFace: '/assets/textures/decal-capybara-face.png',
-  decalMochiFace: '/assets/textures/decal-mochi-face.png',
-  decalToastCrust: '/assets/textures/decal-toast-crust.png',
-  decalPawBlush: '/assets/textures/decal-paw-blush.png',
-  tableMatPattern: '/assets/textures/table-mat-pattern.png',
-  uiBadgeLogo: '/assets/textures/ui-badge-logo.png',
+  pouchStickerLucky: `${ASSET_BASE}assets/textures/pouch-sticker-lucky.png`,
+  pouchStickerPaw: `${ASSET_BASE}assets/textures/pouch-sticker-paw.png`,
+  decalCapybaraFace: `${ASSET_BASE}assets/textures/decal-capybara-face.png`,
+  decalMochiFace: `${ASSET_BASE}assets/textures/decal-mochi-face.png`,
+  decalToastCrust: `${ASSET_BASE}assets/textures/decal-toast-crust.png`,
+  decalPawBlush: `${ASSET_BASE}assets/textures/decal-paw-blush.png`,
+  tableMatPattern: `${ASSET_BASE}assets/textures/table-mat-pattern.png`,
+  uiBadgeLogo: `${ASSET_BASE}assets/textures/ui-badge-logo.png`,
 } as const;
 
 export const SHAPE_PRESETS: ShapePresetMeta[] = [
